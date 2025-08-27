@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WorkflowGPT - Citation System</title>
+    <link rel="stylesheet" href="/static/styles.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.4.120/pdf.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header>
+            <h1>WorkflowGPT Citation System</h1>
+            <p class="subtitle">AI-powered document analysis with precise citations</p>
+        </header>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Left Panel - Document Upload & Query -->
+            <div class="left-panel">
+                <!-- Upload Section -->
+                <div class="upload-section card">
+                    <h2>📄 Upload Document</h2>
+                    <div class="upload-area" id="uploadArea">
+                        <input type="file" id="fileInput" accept=".pdf" hidden>
+                        <svg class="upload-icon" width="60" height="60" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                            <polyline points="17 8 12 3 7 8"></polyline>
+                            <line x1="12" y1="3" x2="12" y2="15"></line>
+                        </svg>
+                        <p>Drop PDF here or click to upload</p>
+                        <span class="file-info">Maximum file size: 16MB</span>
+                    </div>
+                    <div id="uploadStatus" class="upload-status"></div>
+                </div>
+
+                <!-- Loaded Documents -->
+                <div class="documents-section card">
+                    <h2>📚 Loaded Documents</h2>
+                    <div id="documentsList" class="documents-list">
+                        <p class="empty-state">No documents loaded yet</p>
+                    </div>
+                </div>
+
+                <!-- Query Section -->
+                <div class="query-section card">
+                    <h2>🔍 Ask a Question</h2>
+                    <textarea id="queryInput" placeholder="Enter your question about the uploaded documents..." rows="4"></textarea>
+                    <button id="submitQuery" class="btn-primary" disabled>
+                        <span class="btn-text">Submit Query</span>
+                        <span class="loading-spinner" style="display: none;"></span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Right Panel - Results & Citations -->
+            <div class="right-panel">
+                <!-- Answer Section -->
+                <div class="answer-section card">
+                    <h2>💬 Answer</h2>
+                    <div id="answerContent" class="answer-content">
+                        <p class="empty-state">Submit a query to see the answer</p>
+                    </div>
+                </div>
+
+                <!-- Citations Section -->
+                <div class="citations-section card">
+                    <h2>📍 Citations</h2>
+                    <div id="citationsList" class="citations-list">
+                        <p class="empty-state">Citations will appear here</p>
+                    </div>
+                </div>
+
+                <!-- Document Viewer -->
+<div class="viewer-section card">
+    <h2>📖 Document Preview</h2>
+    <div id="documentViewer" class="document-viewer">
+        <div class="pdf-container">
+            <canvas id="pdfCanvas"></canvas>
+            <div id="boundingBoxOverlay" class="bbox-overlay"></div>
+        </div>
+        <div class="viewer-controls">
+            <button id="prevPage" class="btn-secondary">Previous</button>
+            <span id="pageInfo">Page 0 / 0</span>
+            <button id="nextPage" class="btn-secondary">Next</button>
+        </div>
+    </div>
+</div>
+
+            </div>
+        </div>
+
+        <!-- Citation Detail Modal -->
+        <div id="citationModal" class="modal">
+            <div class="modal-content">
+                <span class="close">&times;</span>
+                <h3>Citation Details</h3>
+                <div id="citationDetails"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>

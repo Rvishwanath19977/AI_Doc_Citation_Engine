@@ -1,0 +1,10 @@
+Flask==2.3.3
+flask-cors==4.0.0
+PyMuPDF==1.23.5
+langchain==0.1.0
+langchain-openai==0.0.5
+openai
+faiss-cpu  # Do not pin version yet
+numpy      # Don't pin version here
+tiktoken==0.5.2
+python-dotenv==1.0.0
